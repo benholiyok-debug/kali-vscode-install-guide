@@ -1,0 +1,109 @@
+VS CODE INSTALLATION GUIDE FOR KALI LINUX
+==========================================
+
+Purpose
+-------
+This guide explains how to install Microsoft Visual Studio Code (VS Code)
+on Kali Linux using Microsoft's official APT repository.
+
+These instructions are intended for a 64-bit Kali Linux system (amd64).
+
+STEP 1 - UPDATE APT AND INSTALL DEPENDENCIES
+--------------------------------------------
+Open a Kali terminal and run:
+
+    sudo apt update
+    sudo apt install wget gpg -y
+
+STEP 2 - ADD MICROSOFT'S SIGNING KEY
+------------------------------------
+Run:
+
+    wget -qO- https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft.gpg
+
+This adds Microsoft's package-signing key so APT can verify packages
+provided by Microsoft's repository.
+
+STEP 3 - ADD THE VS CODE APT REPOSITORY
+---------------------------------------
+Run this command exactly:
+
+    echo "Types: deb
+    URIs: https://packages.microsoft.com/repos/code
+    Suites: stable
+    Components: main
+    Architectures: amd64,arm64
+    Signed-By: /usr/share/keyrings/microsoft.gpg" | sudo tee /etc/apt/sources.list.d/vscode.sources
+
+This creates an APT source file for the stable VS Code repository.
+
+STEP 4 - INSTALL VS CODE
+------------------------
+Refresh the package list and install VS Code:
+
+    sudo apt update
+    sudo apt install code -y
+
+STEP 5 - LAUNCH VS CODE
+-----------------------
+Start VS Code:
+
+    code
+
+To open the folder you are currently in:
+
+    code .
+
+STEP 6 - VERIFY THE INSTALLATION
+--------------------------------
+Check the installed version:
+
+    code --version
+
+If the command prints a version number, VS Code is installed and available
+from the terminal.
+
+OPTIONAL - INSTALL THE PYTHON EXTENSION
+---------------------------------------
+If you use VS Code for Python development:
+
+1. Open VS Code.
+2. Select the Extensions view from the left sidebar.
+3. Search for "Python".
+4. Install the Python extension published by Microsoft.
+
+The extension provides Python language support, including features such as
+IntelliSense, debugging, and code navigation.
+
+TROUBLESHOOTING
+---------------
+If APT cannot find the package:
+
+    sudo apt update
+
+Check that this file exists:
+
+    cat /etc/apt/sources.list.d/vscode.sources
+
+Check that the signing key exists:
+
+    ls -l /usr/share/keyrings/microsoft.gpg
+
+If the repository or key command reports an error, read the full error
+message before repeating commands. Do not ignore APT signature warnings.
+
+OFFICIAL LINKS
+--------------
+VS Code for Linux:
+https://code.visualstudio.com/docs/setup/linux
+
+VS Code downloads:
+https://code.visualstudio.com/Download
+
+NOTES
+-----
+- Run these commands on your Kali Linux machine.
+- The commands above add Microsoft's official repository; they do not
+  install the open-source VSCodium build.
+- The repository configuration includes amd64 and arm64 architectures.
+- APT can use the repository for future VS Code updates.
